@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en" id="top"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS Flexbox vs Grid: When To Use Which | KRYZO</title>
+<meta name="description" content="Compare CSS Flexbox and Grid with practical layout examples, and learn which one to reach for in real interfaces.">
+<meta name="author" content="Sahil Jangra">
+<meta property="og:title" content="CSS Flexbox vs Grid: When To Use Which | KRYZO">
+<meta property="og:description" content="Understand the difference between CSS Flexbox and Grid and pick the right tool per layout.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kryzo.space/blogs/css-flexbox-vs-grid/">
+<meta property="og:image" content="https://www.kryzo.space/og-image.jpg">
+<meta property="article:published_time" content="2026-10-31">
+<link rel="icon" type="image/png" href="../../favicon-48.png">
+<link rel="canonical" href="https://www.kryzo.space/blogs/css-flexbox-vs-grid/">
+<link rel="stylesheet" href="../../kryzo.css">
+<script>try{if(localStorage.kryzoShift!=="light")document.documentElement.className="dark"}catch{document.documentElement.className="dark"}</script>
+<meta name="theme-color" content="#07080c">
+<meta name="twitter:card" content="summary_large_image">
+</head><body class="blog"><a class="skip" href="#content">Skip to content</a>
+<header><div class="progress" aria-hidden="true"></div><div class="wrap bar"><a class="brand" href="../../index.html" aria-label="KRYZO home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 2h10v36H1z"/><path fill="#587cff" d="m12 24 8-9 19 23H24Z"/><circle fill="#587cff" cx="31" cy="8" r="7"/></svg>KRYZO</a>
+<nav id="nav"><a href="../../index.html#home" class="">Home</a><a href="../../index.html#work" class="">Work</a><a href="../../index.html#about" class="">About</a><a href="../../projects/index.html" class="">Projects</a><a href="../../blogs/index.html" class="active">Blog</a></nav><div class="actions"><button aria-label="Switch color theme" class="theme" title="Switch theme"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><a class="btn small" href="../../index.html#contact">Let’s talk <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><button class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div></header>
+<main id="content" class="wrap section reading guide"><a class="back" href="../index.html"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All articles</a>
+  <p class="article-meta"><time datetime="2026-10-31">31 Oct 2026</time> · CSS guide · 6 min read</p>
+  <h1>CSS Flexbox vs Grid: When To Use Which</h1><p class="lede">Both Flexbox and Grid arrange elements, but they solve different problems. This guide shows when each one wins.</p>
+<details class="toc"><summary>In this article</summary><ol><li><a href="#part-1">One dimension versus two</a></li><li><a href="#part-2">Flexbox basics</a></li><li><a href="#part-3">Grid basics</a></li><li><a href="#part-4">A card grid and a navbar</a></li><li><a href="#part-5">Combining both</a></li><li><a href="#part-6">When to use which</a></li></ol></details>
+  <p>For years developers used floats and clearfixes to build layouts. Flexbox and Grid changed that, but they are not competitors. The simplest way to decide between them is to count dimensions.</p>
+  <h2 id="part-1">One dimension versus two</h2>
+  <p>Flexbox lays out items along a single axis, either a row or a column. You decide the direction and the items flow along it. Grid lays out items on two axes at once, rows and columns, so you can place an item precisely in the grid you define.</p>
+  <p>If you are arranging a set of things in a line, reach for Flexbox. If you are describing an actual grid of rows and columns, reach for Grid. Many real interfaces use both at the same time.</p>
+  <h2 id="part-2">Flexbox basics</h2>
+  <p>Turning an element into a flex container is one line. Its direct children become flex items, and you distribute them with alignment properties.</p>
+  <pre><code>.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}</code></pre>
+  <p><code>justify-content</code> spaces items along the main axis, while <code>align-items</code> aligns them on the cross axis. Adding <code>flex-wrap</code> lets items move to a new line when space runs out, and <code>gap</code> adds consistent spacing without margin hacks.</p>
+  <h2 id="part-3">Grid basics</h2>
+  <p>Grid shines when you know you want columns. The <code>fr</code> unit divides the free space, and <code>repeat</code> keeps the rule short.</p>
+  <pre><code>.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}</code></pre>
+  <p>For a responsive grid that adds columns as the screen widens, combine <code>repeat</code> with <code>auto-fit</code> and <code>minmax</code>. This gives cards a sensible minimum size and fills the row automatically.</p>
+  <pre><code>.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}</code></pre>
+  <h2 id="part-4">A card grid and a navbar</h2>
+  <div class="card-grid">
+<article class="card">
+<h3>Card grid</h3><p>Use Grid. You are arranging items into columns that need to line up across rows.</p></article>
+<article class="card">
+<h3>Navbar</h3><p>Use Flexbox. A logo and a set of links sit in a single row that needs to spread out.</p></article>
+<article class="card">
+<h3>Centering</h3><p>Both work. Flexbox with <code>align-items</code> and <code>justify-content</code> centers one item cleanly.</p></article></div>
+  <p>A navigation bar is a row with items pushed to the edges, which is exactly what Flexbox does best. A product listing with equal-width cards across several rows is a Grid problem. Choosing based on the shape of the content keeps the CSS short.</p>
+  <h2 id="part-5">Combining both</h2>
+  <p>The two systems nest happily. A page can use Grid for the overall structure, then Flexbox inside a header cell to align a title and a button. Flex items can also be grid items and the reverse, so you never have to pick one for the entire page.</p>
+  <h2 id="part-6">When to use which</h2>
+  <p>Use Flexbox for rows or columns of items, navigation, toolbars, and distributing space along one axis. Use Grid for page frameworks, galleries, dashboards and any layout where rows and columns must align. When in doubt, ask whether you are thinking in one line or in a table, and the choice usually becomes obvious.</p>
+  <p><a class="button" href="../index.html">Back to all blogs</a></p>
+</main>
+<footer><div class="wrap"><a class="brand" href="../../index.html" aria-label="KRYZO home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M1 2h10v36H1z"/><path fill="#587cff" d="m12 24 8-9 19 23H24Z"/><circle fill="#587cff" cx="31" cy="8" r="7"/></svg>KRYZO</a><div><a href="../../about/sahil-jangra/index.html">Bio</a> · <a href="../../services/web-development-hisar/index.html">Services</a> · <a href="../../articles/index.html">Articles</a> · <a href="../../resume/index.html">Résumé</a></div><span>© 2026 Sahil Jangra</span><a href="#top" aria-label="Back to top"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></div></footer>
+<script src="../../app.js"></script>
+</body>
+</html>
